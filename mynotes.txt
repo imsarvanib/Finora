@@ -1,0 +1,7 @@
+First, what is .gitignore?
+
+When we upload our project to GitHub, we don't want to upload everything. For example:
+- .venv contains installed Python packages and shouldn't be uploaded.
+- .env may contain secret API keys.
+- Python generates temporary files that don't belong in our repository.
+.gitignore tells Git which files to exclude.

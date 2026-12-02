@@ -1,0 +1,11 @@
+streamlit
+yfinance
+pandas
+numpy
+plotly
+langchain
+langchain-google-genai
+vaderSentiment
+feedparser
+pytest
+python-dotenv
