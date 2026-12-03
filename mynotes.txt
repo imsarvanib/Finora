@@ -37,3 +37,14 @@ README.md	        Project documentation
 ----------------------------------------------------------------------------------------
 we are now working on an Ubuntu terminal based vs code environment
 also, cat means it gives the content/code existing within a file
+----------------------------------------------------------------------------------------
+How does Git remember the repository?
+Inside your Ubuntu project, Git maintains a hidden folder called .git.
+
+It stores information such as:
+- Repository history and commits.
+- Current branch (main).
+- Remote repository address (origin).
+- Other Git configuration.
+So when you type git push, Git already knows where to send your commits.
+----------------------------------------------------------------------------------------
