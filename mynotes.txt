@@ -48,3 +48,15 @@ It stores information such as:
 - Other Git configuration.
 So when you type git push, Git already knows where to send your commits.
 -------------------------------------------------------------------------------------------
+Step 1 — Test fetching stock data
+In your Ubuntu terminal, run:
+python -c "import yfinance as yf; stock = yf.Ticker('RELIANCE.NS'); data = stock.history(period='1mo'); print(data.tail())"
+
+
+What does this code do?
+Code	Meaning
+yf.Ticker()	Selects the stock
+RELIANCE.NS	Reliance's NSE symbol
+history(period='1mo')	Requests one month of historical data
+data.tail()	Displays the latest five rows
+-------------------------------------------------------------------------------------------
