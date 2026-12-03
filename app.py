@@ -1,4 +1,5 @@
 import streamlit as st
+from src.stock_data import fetch_stock_data
 
 # Page configuration
 st.set_page_config(
@@ -7,7 +8,6 @@ st.set_page_config(
     layout="wide"
 )
 
-# Application title
 st.title("📈 Finora")
 st.subheader("Your AI-powered Indian Stock Research Assistant")
 
@@ -16,34 +16,62 @@ st.write(
     "and understand stock performance with AI."
 )
 
-# Sidebar
+# Sidebar navigation
 st.sidebar.title("Navigation")
+
 page = st.sidebar.radio(
     "Go to",
     ["Dashboard", "Stock Analysis", "Compare Stocks", "Watchlist"]
 )
 
-# Main content
 if page == "Dashboard":
     st.header("Market Research Dashboard")
-    st.info("Welcome to Finora! Your stock research workspace.")
-
-    st.subheader("Get Started")
-    st.write("Select Stock Analysis from the sidebar to explore a stock.")
+    st.info("Welcome to Finora!")
 
 elif page == "Stock Analysis":
     st.header("Stock Analysis")
+
     symbol = st.text_input(
-        "Enter an NSE stock symbol",
+        "Enter NSE stock symbol",
         placeholder="RELIANCE"
     )
-    if symbol:
-        st.write(f"You entered: {symbol.upper()}")
+
+    period = st.selectbox(
+        "Select historical period",
+        ["1mo", "3mo", "6mo", "1y", "2y", "5y"]
+    )
+
+    if st.button("Fetch Stock Data"):
+        if not symbol.strip():
+            st.warning("Please enter a stock symbol.")
+        else:
+            with st.spinner("Fetching stock data..."):
+                try:
+                    data = fetch_stock_data(symbol, period)
+
+                    if data.empty:
+                        st.warning("No stock data found. Check the symbol.")
+                    else:
+                        st.success(f"Data fetched for {symbol.upper()}")
+
+                        latest = data.iloc[-1]
+
+                        col1, col2, col3 = st.columns(3)
+
+                        col1.metric("Latest Close", f"₹{latest['Close']:.2f}")
+                        col2.metric("Day High", f"₹{latest['High']:.2f}")
+                        col3.metric("Day Low", f"₹{latest['Low']:.2f}")
+
+                        st.subheader("Historical Stock Data")
+                        st.dataframe(data, use_container_width=True)
+
+                except Exception as e:
+                    st.error(f"Unable to fetch stock data: {e}")
 
 elif page == "Compare Stocks":
     st.header("Compare Stocks")
-    st.write("Compare the performance of two Indian stocks.")
+    st.info("Stock comparison feature is coming soon.")
 
 elif page == "Watchlist":
     st.header("My Watchlist")
-    st.write("Your saved stocks will appear here.")
+    st.info("Watchlist feature is coming soon.")
